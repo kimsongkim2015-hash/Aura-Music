@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Music - 음악 통합 검색</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Noto Sans KR', sans-serif;
+        }
+
+        body {
+            background-color: #0b0b0e;
+            color: #e3e3e3;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 480px;
+            background: #141419;
+            border: 1px solid #23232a;
+            border-radius: 32px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        /* 🎨 아우라 뮤직 네온 로고 */
+        .logo-wrapper {
+            width: 100%;
+            max-width: 240px;
+            margin: 0 auto 30px auto;
+        }
+
+        .aura-logo {
+            width: 100%;
+            height: auto;
+        }
+
+        /* 🔍 검색창 스타일 */
+        .search-box-wrapper {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px;
+            border-radius: 50px;
+            border: 2px solid #23232a;
+            background-color: #1a1a22;
+            color: white;
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .search-input:focus {
+            border-color: #8a2be2;
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.4);
+            background-color: #1f1f29;
+        }
+
+        .search-input::placeholder {
+            color: #626275;
+        }
+
+        /* 🎧 음악 사이트 버튼 그리드 */
+        .engine-title {
+            font-size: 14px;
+            color: #7d7d90;
+            margin-bottom: 15px;
+            text-align: left;
+            padding-left: 10px;
+            font-weight: 600;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .music-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 16px;
+            border: 1px solid #23232a;
+            background-color: #1a1a22;
+            color: #e3e3e3;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        /* 각 사이트별 포인트 컬러 효과 */
+        .btn-youtube:hover {
+            background: rgba(255, 0, 0, 0.1);
+            border-color: #ff0000;
+            color: #ff4d4d;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.2);
+        }
+
+        .btn-ytmusic:hover {
+            background: rgba(255, 45, 85, 0.1);
+            border-color: #ff2d55;
+            color: #ff5574;
+            box-shadow: 0 0 10px rgba(255, 45, 85, 0.2);
+        }
+
+        .btn-spotify:hover {
+            box-shadow: 0 0 10px rgba(30, 215, 96, 0.2);
+            background: rgba(30, 215, 96, 0.1);
+            border-color: #1ed760;
+            color: #1db954;
+        }
+
+        .btn-melon:hover {
+            background: rgba(0, 20cd, 0, 0.1);
+            border-color: #00cd00;
+            color: #00ff00;
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.2);
+        }
+
+        /* 안내 문구 */
+        .footer-text {
+            margin-top: 25px;
+            font-size: 12px;
+            color: #4e4e61;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="search-container">
+        
+        <!-- 로고 이미지 (SVG 네온 효과) -->
+        <div class="logo-wrapper">
+            <svg class="aura-logo" viewBox="0 0 240 70" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="music-glow" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#00f2fe" />
+                        <stop offset="50%" stop-color="#9b51e0" />
+                        <stop offset="100%" stop-color="#ff007f" />
+                    </linearGradient>
+                </defs>
+                <g>
+                    <circle cx="30" cy="35" r="16" fill="none" stroke="url(#music-glow)" stroke-width="3"/>
+                    <path d="M26,40 V24 L36,20 V36 M26,32 A3,3 0 1,1 23,29 M36,28 A3,3 0 1,1 33,25" fill="none" stroke="url(#music-glow)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+                <text x="65" y="46" font-family="'Segoe UI', sans-serif" font-weight="800" font-size="25" fill="url(#music-glow)">Aura Music</text>
+            </svg>
+        </div>
+
+        <!-- 검색창 -->
+        <div class="search-box-wrapper">
+            <input type="text" id="music-search" class="search-input" placeholder="듣고 싶은 노래나 가수를 입력해봐!" onkeypress="handleKeyPress(event)">
+        </div>
+
+        <!-- 음악 사이트 버튼 모음 -->
+        <div class="engine-title">이동할 음악 플랫폼 선택</div>
+        <div class="button-grid">
+            <button class="music-btn btn-youtube" onclick="goMusic('youtube')">📺 유튜브</button>
+            <button class="music-btn btn-ytmusic" onclick="goMusic('ytmusic')">🎧 YT 뮤직</button>
+            <button class="music-btn btn-spotify" onclick="goMusic('spotify')">🟢 스포티파이</button>
+            <button class="music-btn btn-melon" onclick="goMusic('melon')">🍈 멜론</button>
+        </div>
+
+        <div class="footer-text">원하는 사이트를 누르면 검색 결과로 바로 날아가요!</div>
+    </div>
+
+    <script>
+        // 엔터키를 눌렀을 때 기본적으로 가장 많이 쓰는 '유튜브 뮤직'으로 검색되게 하기
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                goMusic('ytmusic');
+            }
+        }
+
+        // 입력한 글자를 가지고 각 음악 사이트로 연결해주는 함수
+        function goMusic(platform) {
+            const query = document.getElementById('music-search').value.trim();
+            
+            if (!query) {
+                alert('노래 제목이나 가수 이름을 먼저 입력해줘! 😉');
+                return;
+            }
+
+            let targetUrl = '';
+            const encodedQuery = encodeURIComponent(query);
+
+            // 각 음악 플랫폼별 검색 주소 규칙
+            if (platform === 'youtube') {
+                targetUrl = `https://www.youtube.com/results?search_query=${encodedQuery}`;
+            } else if (platform === 'ytmusic') {
+                targetUrl = `https://music.youtube.com/search?q=${encodedQuery}`;
+            } else if (platform === 'spotify') {
+                targetUrl = `https://open.spotify.com/search/${encodedQuery}`;
+            } else if (platform === 'melon') {
+                targetUrl = `https://www.melon.com/search/total/index.htm?q=${encodedQuery}`;
+            }
+
+            // 새 창(새 탭)으로 음악 사이트 열기
+            window.open(targetUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
